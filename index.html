@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рефлексия</title>
+    <style>
+        /* Бұрынғы стильдер (өзгеріссіз) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .reflection-container {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+        }
+
+        .header { margin-bottom: 25px; }
+        .title-wrapper { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .title-wrapper span { font-size: 24px; }
+        .header h2 { margin: 0; color: #1a365d; font-size: 22px; font-weight: 700; }
+        .header p { margin: 0; color: #4a5568; font-size: 16px; }
+
+        .input-group { margin-bottom: 25px; display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { color: #4a5568; font-size: 14px; font-weight: 600; }
+        .input-group input { padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; transition: all 0.2s ease; font-family: inherit; background-color: #f8fafc; }
+        .input-group input:focus { border-color: #3b82f6; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+        .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+        .option-card { display: flex; align-items: center; padding: 15px 20px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; transition: all 0.2s ease; position: relative; }
+        .option-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .option-card input[type="radio"] { display: none; }
+
+        .sphere { width: 24px; height: 24px; border-radius: 50%; margin-right: 20px; flex-shrink: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .text-content { display: flex; flex-direction: column; gap: 4px; }
+        .option-title { font-weight: 700; font-size: 16px; }
+        .option-subtitle { font-size: 13px; }
+
+        .card-green { border-color: #bbf7d0; background-color: #ffffff; }
+        .card-green .sphere { background: radial-gradient(circle at 30% 30%, #86efac, #22c55e); }
+        .card-green .option-title { color: #166534; }
+        .card-green .option-subtitle { color: #059669; }
+
+        .card-yellow { border-color: #fef08a; background-color: #ffffff; }
+        .card-yellow .sphere { background: radial-gradient(circle at 30% 30%, #fde047, #eab308); }
+        .card-yellow .option-title { color: #854d0e; }
+        .card-yellow .option-subtitle { color: #ca8a04; }
+
+        .card-red { border-color: #fecdd3; background-color: #ffffff; }
+        .card-red .sphere { background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444); }
+        .card-red .option-title { color: #9f1239; }
+        .card-red .option-subtitle { color: #dc2626; }
+
+        .option-card input[type="radio"]:checked + .sphere::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 8px; border: 2px solid rgba(0,0,0,0.1); pointer-events: none; }
+
+        /* ЖАҢА: Жіберу батырмасының дизайны */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .submit-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reflection-container">
+        <div class="header">
+            <div class="title-wrapper">
+                <span>🎯</span>
+                <h2>Рефлексия</h2>
+            </div>
+            <p>Бүгінгі сабақтан қандай әсер алдыңыз?</p>
+        </div>
+
+        <form id="reflectionForm">
+            
+            <div class="input-group">
+                <label for="fullName">Аты-жөніңіз</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Аты-жөніңізді енгізіңіз..." required>
+            </div>
+
+            <div class="options">
+                <label class="option-card card-green">
+                    <input type="radio" name="reflection" value="Бәрі түсінікті!" required>
+                    <div class="sphere"></div>
+                    <div class="text-content">
+                        <span class="option-title">Бәрі түсінікті!</span>
+                        <span class="option-subtitle">Есептерді өз бетімше шығара аламын.</span>
+                    </div>
+                </label>
+
+                <label class="option-card card-yellow">
+                    <input type="radio" name="reflection" value="Сұрақтарым бар.">
+                    <div class="sphere"></div>
+                    <div class="text-content">
+                        <span class="option-title">Сұрақтарым бар.</span>
+                        <span class="option-subtitle">Кейбір формулаларды қайталау керек.</span>
+                    </div>
+                </label>
+
+                <label class="option-card card-red">
+                    <input type="radio" name="reflection" value="Түсінбедім.">
+                    <div class="sphere"></div>
+                    <div class="text-content">
+                        <span class="option-title">Түсінбедім.</span>
+                        <span class="option-subtitle">Тақырып маған қиын болды.</span>
+                    </div>
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">Жауапты жіберу</button>
+        
+        </form>
+    </div>
+
+    <script>
+        // Google Apps Script веб-қосымшасының сілтемесін осында қойыңыз:
+        const scriptURL = 'https://script.google.com/macros/s/AKfycby-UrXy40I7pELBXVv9RY3q7gJ8qDL7rMDgNUztLrBHHlVw7zI3xnwz1oB-y3avKTx4DA/exec'; 
+        
+        const form = document.forms['reflectionForm'];
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault(); // Беттің жаңарып кетуін тоқтатады
+            
+            // Батырманы уақытша өшіру (екі рет басып қалмау үшін)
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Жіберілуде...';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    submitBtn.innerText = 'Сәтті жіберілді! ✅';
+                    submitBtn.style.backgroundColor = '#10b981'; // Жасыл түске бояу
+                    form.reset(); // Форманы тазалау
+                    
+                    // 3 секундтан соң батырманы қалыпты күйіне қайтару
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = 'Жауапты жіберу';
+                        submitBtn.style.backgroundColor = '#3b82f6';
+                    }, 3000);
+                })
+                .catch(error => {
+                    console.error('Қате шықты!', error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Қате шықты, қайта көріңіз';
+                    submitBtn.style.backgroundColor = '#ef4444'; // Қызыл түс
+                });
+        });
+    </script>
+
+</body>
+</html>
